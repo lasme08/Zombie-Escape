@@ -1,9 +1,12 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
     public Transform PlayerCam;
+    public CharacterController Controller;
     public float MouseSensitivity = 200f;
+    public float speed = 5f;
     float Xrotation = 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -23,5 +26,12 @@ public class PlayerController : MonoBehaviour
 
         PlayerCam.transform.localRotation = Quaternion.Euler(Xrotation, 0f, 0f);
         transform.Rotate(Vector3.up * MouseX);
+
+        float X = Input.GetAxis("Horizontal");
+        float Z = Input.GetAxis("Vertical");
+
+        Vector3 move = Vector3.Normalize(transform.right * X + transform.forward * Z);
+
+        Controller.Move(move * speed * Time.deltaTime);
     }
 }
